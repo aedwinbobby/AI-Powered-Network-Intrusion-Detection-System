@@ -5,6 +5,7 @@ Primary model — always available via scikit-learn.
 
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier
+
 from backend.app.utils.logger import get_logger
 
 logger = get_logger(__name__)

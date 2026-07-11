@@ -4,6 +4,7 @@ Provides consistent logging across the entire application.
 """
 
 import sys
+
 from loguru import logger
 
 # Remove default handler

@@ -5,6 +5,7 @@ All values are loaded from environment variables or .env file.
 
 from pathlib import Path
 from typing import Optional
+
 from pydantic_settings import BaseSettings
 
 

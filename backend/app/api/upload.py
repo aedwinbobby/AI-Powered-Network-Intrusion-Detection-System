@@ -3,14 +3,15 @@ PCAP upload and analysis endpoint.
 """
 
 from datetime import datetime
-from fastapi import APIRouter, UploadFile, File, Depends, HTTPException
+
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.app.database import get_db
-from backend.app.services.pcap_service import parse_pcap
-from backend.app.services.prediction_service import prediction_service
 from backend.app.services.alert_service import create_alert
 from backend.app.services.insight_service import generate_insight
+from backend.app.services.pcap_service import parse_pcap
+from backend.app.services.prediction_service import prediction_service
 
 router = APIRouter(prefix="/api", tags=["Upload"])
 

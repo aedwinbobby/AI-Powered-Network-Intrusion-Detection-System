@@ -4,13 +4,14 @@ Prediction Service: loads the trained ML model and performs inference.
 
 import json
 import time
-import numpy as np
-import joblib
 from pathlib import Path
 from typing import Optional
 
+import joblib
+import numpy as np
+
 from backend.app.config import settings
-from backend.app.utils.constants import SEVERITY_LEVELS, CATEGORY_TO_ATTACK_TYPES
+from backend.app.utils.constants import CATEGORY_TO_ATTACK_TYPES, SEVERITY_LEVELS
 from backend.app.utils.logger import get_logger
 
 logger = get_logger(__name__)

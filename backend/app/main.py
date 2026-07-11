@@ -13,25 +13,23 @@ from datetime import datetime
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from backend.app.config import settings
-from backend.app.database import init_db, async_session
-from backend.app.core.middleware import RequestLoggingMiddleware
-from backend.app.services.prediction_service import prediction_service
-from backend.app.services.auth_service import create_default_admin
-from backend.app.services.traffic_simulator import generate_traffic_sample
-from backend.app.models.prediction import PredictionLog
-from backend.app.services.alert_service import create_alert
+# Import routers
+from backend.app.api import alerts, auth, health, history, predict, statistics, upload, users, websocket
 from backend.app.api.websocket import manager
-from backend.app.utils.logger import get_logger
+from backend.app.config import settings
+from backend.app.core.middleware import RequestLoggingMiddleware
+from backend.app.database import async_session, init_db
+from backend.app.models.alert import Alert  # noqa: F401
+from backend.app.models.audit import AuditLog  # noqa: F401
+from backend.app.models.prediction import PredictionLog
 
 # Import all models so Base.metadata knows about them
 from backend.app.models.user import User  # noqa: F401
-from backend.app.models.alert import Alert  # noqa: F401
-from backend.app.models.prediction import PredictionLog  # noqa: F401
-from backend.app.models.audit import AuditLog  # noqa: F401
-
-# Import routers
-from backend.app.api import auth, predict, alerts, statistics, history, upload, health, users, websocket
+from backend.app.services.alert_service import create_alert
+from backend.app.services.auth_service import create_default_admin
+from backend.app.services.prediction_service import prediction_service
+from backend.app.services.traffic_simulator import generate_traffic_sample
+from backend.app.utils.logger import get_logger
 
 logger = get_logger(__name__)
 
@@ -179,8 +177,10 @@ app.include_router(users.router)
 app.include_router(websocket.router)
 
 # --- Mount Static Files for ML Evaluation Plots ---
-from fastapi.staticfiles import StaticFiles
 import os
+
+from fastapi.staticfiles import StaticFiles
+
 saved_models_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ml", "saved_models")
 app.mount("/static", StaticFiles(directory=saved_models_dir), name="static")
 

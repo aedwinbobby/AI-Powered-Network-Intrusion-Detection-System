@@ -5,18 +5,19 @@ Handles loading the raw NSL-KDD data files, applying column names,
 encoding categorical features, and mapping attack labels to categories.
 """
 
-import os
 import json
+import os
+from pathlib import Path
+
+import joblib
 import numpy as np
 import pandas as pd
-from pathlib import Path
 from sklearn.preprocessing import LabelEncoder
-import joblib
 
 from backend.app.utils.constants import (
-    NSL_KDD_COLUMNS,
-    CATEGORICAL_FEATURES,
     ATTACK_CATEGORY_MAP,
+    CATEGORICAL_FEATURES,
+    NSL_KDD_COLUMNS,
 )
 from backend.app.utils.logger import get_logger
 

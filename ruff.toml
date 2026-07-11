@@ -1,0 +1,14 @@
+# Ruff configuration for NIDS project
+line-length = 120
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "W", "I"]
+ignore = [
+    "E402",  # Allow module level import not at top of file (needed for environment setup in config/conftest)
+    "F401",  # Allow unused imports (often used for importing submodules or mock libraries)
+    "F841",  # Allow unused variables
+    "E501",  # Allow long lines (styling preference)
+    "E712",  # Allow boolean comparisons (required for SQLAlchemy expressions like Alert.is_resolved == False)
+    "E741",  # Allow ambiguous variable names (e.g., 'l' in list comprehensions)
+]

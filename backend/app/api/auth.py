@@ -5,9 +5,9 @@ Authentication API endpoints: login, register, profile.
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from backend.app.core.security import get_current_user, require_role
 from backend.app.database import get_db
 from backend.app.models.user import User
-from backend.app.core.security import get_current_user, require_role
 from backend.app.schemas.auth import LoginRequest, RegisterRequest, TokenResponse, UserResponse
 from backend.app.services.auth_service import authenticate_user, register_user
 

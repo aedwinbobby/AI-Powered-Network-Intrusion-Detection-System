@@ -3,13 +3,14 @@ Authentication service: handles login, registration, and user management.
 """
 
 from datetime import datetime
-from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
 
-from backend.app.models.user import User
-from backend.app.core.security import hash_password, verify_password, create_access_token
-from backend.app.schemas.auth import LoginRequest, RegisterRequest, TokenResponse, UserResponse
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from backend.app.config import settings
+from backend.app.core.security import create_access_token, hash_password, verify_password
+from backend.app.models.user import User
+from backend.app.schemas.auth import LoginRequest, RegisterRequest, TokenResponse, UserResponse
 from backend.app.utils.logger import get_logger
 
 logger = get_logger(__name__)

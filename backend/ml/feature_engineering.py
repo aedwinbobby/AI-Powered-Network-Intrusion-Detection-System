@@ -5,15 +5,16 @@ Handles feature normalization (StandardScaler) and feature importance-based
 selection. Saves the scaler for inference reuse.
 """
 
-import os
 import json
+import os
+from pathlib import Path
+
+import joblib
 import numpy as np
 import pandas as pd
-from pathlib import Path
-from sklearn.preprocessing import StandardScaler
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.feature_selection import SelectKBest, f_classif
-import joblib
+from sklearn.preprocessing import StandardScaler
 
 from backend.app.utils.logger import get_logger
 

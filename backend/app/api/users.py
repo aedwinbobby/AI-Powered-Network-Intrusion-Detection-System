@@ -3,12 +3,12 @@ User management API endpoints (admin only).
 """
 
 from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
+from backend.app.core.security import require_role
 from backend.app.database import get_db
 from backend.app.models.user import User
-from backend.app.core.security import require_role
 from backend.app.schemas.auth import UserResponse, UserUpdateRole
 
 router = APIRouter(prefix="/api/users", tags=["User Management"])

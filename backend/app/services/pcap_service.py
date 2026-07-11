@@ -5,6 +5,7 @@ Uses dpkt as the primary parser (lightweight), with Scapy as optional fallback.
 
 import io
 from typing import Optional
+
 from backend.app.utils.logger import get_logger
 
 logger = get_logger(__name__)
@@ -60,8 +61,10 @@ def _parse_with_dpkt(file_content: bytes) -> list[dict]:
 
 def _parse_with_scapy(file_content: bytes) -> list[dict]:
     """Parse PCAP using Scapy library (optional fallback)."""
-    from scapy.all import rdpcap, IP, TCP, UDP
-    import tempfile, os
+    import os
+    import tempfile
+
+    from scapy.all import IP, TCP, UDP, rdpcap
 
     with tempfile.NamedTemporaryFile(delete=False, suffix=".pcap") as f:
         f.write(file_content)

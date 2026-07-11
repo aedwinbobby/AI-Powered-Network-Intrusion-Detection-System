@@ -4,11 +4,12 @@ Statistics and metrics API endpoints.
 
 import json
 from pathlib import Path
+
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from backend.app.database import get_db
 from backend.app.config import settings
+from backend.app.database import get_db
 from backend.app.schemas.statistics import StatisticsResponse
 from backend.app.services.statistics_service import get_statistics
 

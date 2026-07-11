@@ -5,22 +5,24 @@ Computes metrics, generates confusion matrices, ROC curves,
 and feature importance plots for trained models.
 """
 
-import os
 import json
-import numpy as np
+import os
 from pathlib import Path
+
+import matplotlib
+import numpy as np
 from sklearn.metrics import (
     accuracy_score,
-    precision_score,
-    recall_score,
-    f1_score,
+    auc,
     classification_report,
     confusion_matrix,
+    f1_score,
+    precision_score,
+    recall_score,
     roc_curve,
-    auc,
 )
 from sklearn.preprocessing import label_binarize
-import matplotlib
+
 matplotlib.use("Agg")  # Non-interactive backend
 import matplotlib.pyplot as plt
 import seaborn as sns

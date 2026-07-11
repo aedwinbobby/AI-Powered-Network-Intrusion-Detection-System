@@ -1,4 +1,5 @@
 import pytest
+
 from backend.app.services.traffic_simulator import generate_traffic_sample
 
 

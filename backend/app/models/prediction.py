@@ -3,7 +3,9 @@ Prediction Log ORM model for storing all prediction history.
 """
 
 from datetime import datetime
-from sqlalchemy import Column, Integer, String, Float, DateTime, Text
+
+from sqlalchemy import Column, DateTime, Float, Integer, String, Text
+
 from backend.app.database import Base
 
 

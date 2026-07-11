@@ -4,6 +4,7 @@ Optional — only used if lightgbm package is installed.
 """
 
 import numpy as np
+
 from backend.app.utils.logger import get_logger
 
 logger = get_logger(__name__)

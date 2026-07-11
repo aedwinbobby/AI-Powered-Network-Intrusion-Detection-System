@@ -3,14 +3,20 @@ Statistics Service: aggregates dashboard metrics from the database.
 """
 
 from datetime import datetime, timedelta
+
+from sqlalchemy import and_, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, func, and_
 
 from backend.app.models.alert import Alert
 from backend.app.models.prediction import PredictionLog
 from backend.app.schemas.statistics import (
-    DashboardStats, AttackDistribution, ProtocolDistribution,
-    HourlyRate, DailyTrend, TimeSeriesPoint, StatisticsResponse,
+    AttackDistribution,
+    DailyTrend,
+    DashboardStats,
+    HourlyRate,
+    ProtocolDistribution,
+    StatisticsResponse,
+    TimeSeriesPoint,
 )
 from backend.app.utils.logger import get_logger
 

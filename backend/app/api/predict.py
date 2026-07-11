@@ -4,16 +4,17 @@ Prediction API endpoint.
 
 import json
 from datetime import datetime
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from backend.app.api.websocket import manager
 from backend.app.database import get_db
 from backend.app.models.prediction import PredictionLog
 from backend.app.schemas.predict import PredictionRequest, PredictionResponse
-from backend.app.services.prediction_service import prediction_service
 from backend.app.services.alert_service import create_alert
 from backend.app.services.insight_service import generate_insight
-from backend.app.api.websocket import manager
+from backend.app.services.prediction_service import prediction_service
 
 router = APIRouter(prefix="/api", tags=["Prediction"])
 

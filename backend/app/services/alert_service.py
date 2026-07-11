@@ -6,8 +6,9 @@ import json
 import math
 from datetime import datetime, timedelta
 from typing import Optional
+
+from sqlalchemy import and_, desc, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, func, desc, and_
 
 from backend.app.models.alert import Alert
 from backend.app.schemas.alert import AlertResponse, AlertsListResponse

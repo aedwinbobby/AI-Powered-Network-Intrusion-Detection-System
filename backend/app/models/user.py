@@ -3,7 +3,9 @@ User ORM model for authentication and role-based access control.
 """
 
 from datetime import datetime
-from sqlalchemy import Column, Integer, String, Boolean, DateTime
+
+from sqlalchemy import Boolean, Column, DateTime, Integer, String
+
 from backend.app.database import Base
 
 

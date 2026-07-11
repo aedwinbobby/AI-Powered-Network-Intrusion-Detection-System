@@ -13,9 +13,9 @@ Executes the complete ML pipeline:
 7. Generate visualizations
 """
 
+import json
 import sys
 import time
-import json
 from pathlib import Path
 
 # Ensure project root is in path
@@ -23,21 +23,24 @@ project_root = str(Path(__file__).resolve().parent.parent.parent)
 if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
+from backend.app.utils.logger import get_logger
 from backend.ml.data_loader import load_and_preprocess
-from backend.ml.feature_engineering import engineer_features
-from backend.ml.models.random_forest import train_random_forest
-from backend.ml.models.xgboost_model import train_xgboost, is_available as xgb_available
-from backend.ml.models.lightgbm_model import train_lightgbm, is_available as lgb_available
-from backend.ml.models.neural_network import train_neural_network, is_available as torch_available
 from backend.ml.evaluation import (
+    compare_models,
     evaluate_model,
     generate_confusion_matrix,
-    generate_roc_curve,
     generate_feature_importance_plot,
-    compare_models,
+    generate_roc_curve,
 )
-from backend.ml.model_selector import select_best_model, save_best_model
-from backend.app.utils.logger import get_logger
+from backend.ml.feature_engineering import engineer_features
+from backend.ml.model_selector import save_best_model, select_best_model
+from backend.ml.models.lightgbm_model import is_available as lgb_available
+from backend.ml.models.lightgbm_model import train_lightgbm
+from backend.ml.models.neural_network import is_available as torch_available
+from backend.ml.models.neural_network import train_neural_network
+from backend.ml.models.random_forest import train_random_forest
+from backend.ml.models.xgboost_model import is_available as xgb_available
+from backend.ml.models.xgboost_model import train_xgboost
 
 logger = get_logger(__name__)
 

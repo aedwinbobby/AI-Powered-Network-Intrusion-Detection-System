@@ -9,7 +9,7 @@ import random
 from datetime import datetime
 
 from backend.app.config import settings
-from backend.app.utils.constants import NSL_KDD_COLUMNS, CATEGORICAL_FEATURES
+from backend.app.utils.constants import CATEGORICAL_FEATURES, NSL_KDD_COLUMNS
 from backend.app.utils.logger import get_logger
 
 logger = get_logger(__name__)

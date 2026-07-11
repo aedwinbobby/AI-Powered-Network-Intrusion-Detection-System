@@ -4,6 +4,7 @@ Optional — only used if torch is installed.
 """
 
 import numpy as np
+
 from backend.app.utils.logger import get_logger
 
 logger = get_logger(__name__)
@@ -50,7 +51,7 @@ class NIDSNet:
     def fit(self, X: np.ndarray, y: np.ndarray, epochs: int = 30, batch_size: int = 512, lr: float = 0.001):
         import torch
         import torch.nn as nn
-        from torch.utils.data import TensorDataset, DataLoader
+        from torch.utils.data import DataLoader, TensorDataset
 
         X_tensor = torch.FloatTensor(X).to(self.device)
         y_tensor = torch.LongTensor(y).to(self.device)

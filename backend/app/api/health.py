@@ -3,9 +3,11 @@ Health check endpoint.
 """
 
 from datetime import datetime
+
 from fastapi import APIRouter
-from backend.app.services.prediction_service import prediction_service
+
 from backend.app.api.websocket import manager
+from backend.app.services.prediction_service import prediction_service
 
 router = APIRouter(prefix="/api", tags=["Health"])
 

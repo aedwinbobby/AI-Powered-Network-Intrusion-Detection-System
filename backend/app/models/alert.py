@@ -3,7 +3,9 @@ Alert ORM model for storing detected threats.
 """
 
 from datetime import datetime
-from sqlalchemy import Column, Integer, String, Float, Boolean, DateTime, Text
+
+from sqlalchemy import Boolean, Column, DateTime, Float, Integer, String, Text
+
 from backend.app.database import Base
 
 

@@ -1,9 +1,10 @@
 import asyncio
 import os
 import sys
-import pytest
 from pathlib import Path
-from httpx import AsyncClient, ASGITransport
+
+import pytest
+from httpx import ASGITransport, AsyncClient
 
 # Add project root to sys.path
 project_root = str(Path(__file__).resolve().parent.parent.parent)
@@ -15,8 +16,8 @@ os.environ["DATABASE_URL"] = "sqlite+aiosqlite:///./test_nids.db"
 os.environ["SIMULATOR_ENABLED"] = "False"
 os.environ["SECRET_KEY"] = "test-secret-key"
 
+from backend.app.database import Base, async_session, engine
 from backend.app.main import app
-from backend.app.database import engine, Base, async_session
 
 
 @pytest.fixture(scope="session")
@@ -36,7 +37,7 @@ async def setup_db():
         # Drop all tables first to start fresh
         await conn.run_sync(Base.metadata.drop_all)
         await conn.run_sync(Base.metadata.create_all)
-    
+
     # Create default admin user
     from backend.app.services.auth_service import create_default_admin
     async with async_session() as db:
@@ -49,7 +50,7 @@ async def setup_db():
     yield
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.drop_all)
-    
+
     # Remove test DB file
     test_db_file = Path("./test_nids.db")
     if test_db_file.exists():

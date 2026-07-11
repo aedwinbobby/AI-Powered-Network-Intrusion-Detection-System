@@ -3,8 +3,8 @@ History API endpoint for prediction logs.
 """
 
 from fastapi import APIRouter, Depends, Query
+from sqlalchemy import desc, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, func, desc
 
 from backend.app.database import get_db
 from backend.app.models.prediction import PredictionLog

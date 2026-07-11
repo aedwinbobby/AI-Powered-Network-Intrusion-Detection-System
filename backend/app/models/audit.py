@@ -3,7 +3,9 @@ Audit Log ORM model for tracking user actions.
 """
 
 from datetime import datetime
-from sqlalchemy import Column, Integer, String, DateTime, Text, ForeignKey
+
+from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, Text
+
 from backend.app.database import Base
 
 

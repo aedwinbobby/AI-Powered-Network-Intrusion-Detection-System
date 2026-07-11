@@ -4,8 +4,9 @@ and risk assessments based on predictions.
 """
 
 import random
-from backend.app.utils.constants import MITRE_ATTACK_MAP, ATTACK_TYPE_INFO
+
 from backend.app.schemas.predict import AIInsight
+from backend.app.utils.constants import ATTACK_TYPE_INFO, MITRE_ATTACK_MAP
 
 
 def generate_insight(

@@ -5,10 +5,11 @@ Compares all trained models and automatically selects the best one
 based on F1 score (macro average). Saves the winner to disk.
 """
 
-import os
 import json
-import joblib
+import os
 from pathlib import Path
+
+import joblib
 
 from backend.app.utils.logger import get_logger
 
