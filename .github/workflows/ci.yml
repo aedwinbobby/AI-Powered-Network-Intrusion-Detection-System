@@ -26,6 +26,14 @@ jobs:
           pip install ruff
           ruff check backend/
 
+      - name: Generate mock training data
+        run: |
+          python backend/ml/generate_mock_data.py
+
+      - name: Train ML models
+        run: |
+          python -m backend.ml.train
+
       - name: Run tests
         run: |
           python -m pytest backend/tests/ -v --tb=short
