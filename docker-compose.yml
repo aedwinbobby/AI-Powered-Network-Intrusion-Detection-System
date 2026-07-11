@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: nids-backend
+    working_dir: /app
+    command: uvicorn backend.app.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:///./db/nids.db
+      - SECRET_KEY=${SECRET_KEY:-dev-secret-key-change-in-production}
+      - SIMULATOR_ENABLED=false
+    volumes:
+      - ./backend:/app/backend
+      - model-data:/app/backend/ml/saved_models
+      - db-data:/app/db
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build: ./frontend
+    container_name: nids-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  # Optional: PostgreSQL for production
+  # postgres:
+  #   image: postgres:16-alpine
+  #   container_name: nids-postgres
+  #   environment:
+  #     POSTGRES_USER: ${POSTGRES_USER:-nids_user}
+  #     POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nids_pass}
+  #     POSTGRES_DB: ${POSTGRES_DB:-nids_db}
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres-data:/var/lib/postgresql/data
+  #   restart: unless-stopped
+
+volumes:
+  model-data:
+  db-data:
